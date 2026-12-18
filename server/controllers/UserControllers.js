@@ -86,7 +86,7 @@ export const register = async (req, res) => {
         });
     } catch (err) {
         console.log(err);
-        res.state(500).json({
+        res.status(500).json({
             message: "Something went wrong. Can't registered"
         })
     }
@@ -94,10 +94,15 @@ export const register = async (req, res) => {
 
 export const updateAvatar = async (req, res) => {
     try {
+        if (!req.file) {
+            return res.status(400).json({
+                message: 'Image is required'
+            });
+        }
         const user = await UserModel.findByIdAndUpdate(
             req.userId,
             {
-                avatarUrl: `/uploads/avatars/${req.file.filename}`
+                avatarUrl: req.file.path
             },
             { new: true }
         );

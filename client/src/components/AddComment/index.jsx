@@ -46,9 +46,7 @@ export const Index = ({ onCommentAdded }) => {
       <div className={styles.root}>
         <Avatar
           classes={{ root: styles.avatar }}
-          src={userData?.avatarUrl ? `http://localhost:4444${userData.avatarUrl}`
-            : undefined
-          }
+          src={userData?.avatarUrl || undefined}
         />
         <div className={styles.form}>
           <TextField

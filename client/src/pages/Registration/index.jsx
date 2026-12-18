@@ -22,7 +22,8 @@ export const Registration = () => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { register, handleSubmit, setError, formState: { errors, isValid } } = useForm({
+  const { register, handleSubmit, formState: { errors, isValid } } = useForm({
+    mode: 'onChange',
     defaultValues: {
       fullName: '',
       email: '',
@@ -109,21 +110,39 @@ export const Registration = () => {
       </div>
       <form onSubmit={handleSubmit(onSubmit)}>
 
-        <TextField className={styles.field} label="Полное имя"
+        <TextField className={styles.field} label="Full Name"
           error={Boolean(errors.fullName?.message)}
           helperText={errors.fullName?.message}
-          {...register('fullName', { required: 'Enter full name' })}
+          {...register('fullName', {
+            required: 'Enter full name',
+            minLength: {
+              value: 2,
+              message: 'Minimun 2 simbols'
+            }
+          })}
           fullWidth />
         <TextField className={styles.field} label="E-Mail"
           error={Boolean(errors.email?.message)}
           helperText={errors.email?.message}
-          {...register('email', { required: 'Enter email' })}
+          {...register('email', {
+            required: 'Enter email',
+            pattern: {
+              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              message: 'Enter valid email address'
+            }
+          })}
           fullWidth />
-        <TextField className={styles.field} label="Пароль"
+        <TextField className={styles.field} label="Password"
           error={Boolean(errors.password?.message)}
           helperText={errors.password?.message}
           type='password'
-          {...register('password', { required: 'Enter password' })}
+          {...register('password', {
+            required: 'Enter password',
+            minLength: {
+              value: 5,
+              message: 'Minimun 5 simbols'
+            }
+          })}
           fullWidth />
         <Button
           disabled={!isValid}

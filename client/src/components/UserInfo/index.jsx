@@ -6,11 +6,7 @@ export const UserInfo = ({ avatarUrl, fullName, additionalText }) => {
     <div className={styles.root}>
       <img
         className={styles.avatar}
-        src={
-          avatarUrl
-            ? `http://localhost:4444${avatarUrl}`
-            : '/noavatar.png'
-        }
+        src={avatarUrl || '/noavatar.png'}
         alt={fullName}
       />
       <div className={styles.userDetails}>

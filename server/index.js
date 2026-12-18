@@ -1,55 +1,30 @@
 import dns from 'node:dns';
+
 import express from 'express';
 import mongoose from 'mongoose';
 import multer from 'multer';
 import 'dotenv/config';
 import cors from 'cors';
-import path from 'path';
-import crypto from 'crypto';
-import fs from 'fs';
+
+
+import { avatarStorage, postStorage } from './cloudinary.js';
 
 
 import { regesterValidation, loginValidation, postCreateValidation } from './validations.js';
 
 
-// import checkAuth from './utils/checkAuth.js';
-// import handleValidationErrors from './utils/handleValidationErrors.js';
+
 import { checkAuth, handleValidationErrors } from './utils/index.js'
 import { PostControllers, UserControllers, CommentController } from './controllers/index.js';
 
 dns.setServers(['8.8.8.8']);
 
+
 const app = express();
 
-const uploadsPath = path.resolve('uploads');
-
-fs.mkdirSync(path.join(uploadsPath, 'avatars'), { recursive: true });
-fs.mkdirSync(path.join(uploadsPath, 'posts'), { recursive: true });
 
 
-const avatarStorage = multer.diskStorage({
-    destination: (_, __, cb) => {
-        cb(null, 'uploads/avatars');
-    },
-    filename: (_, file, cb) => {
-        const uniqueName = crypto.randomUUID();
-        const extension = path.extname(file.originalname);
 
-        cb(null, `${uniqueName}${extension}`);
-    }
-});
-
-const postStorage = multer.diskStorage({
-    destination: (_, __, cb) => {
-        cb(null, 'uploads/posts');
-    },
-    filename: (_, file, cb) => {
-        const uniqueName = crypto.randomUUID();
-        const extension = path.extname(file.originalname);
-
-        cb(null, `${uniqueName}${extension}`);
-    }
-});
 
 const fileFilter = (req, file, cb) => {
     const allowedTypes = [
@@ -62,7 +37,7 @@ const fileFilter = (req, file, cb) => {
     if (allowedTypes.includes(file.mimetype)) {
         cb(null, true);
     } else {
-        cb(new Error('Only JPEG, PNG and WEBP images are allowed'));
+        cb(new Error('Only JPEG, PNG, WEBP and AVIF images are allowed'));
     }
 };
 
@@ -83,7 +58,6 @@ const uploadPost = multer({
 app.use(express.json());
 app.use(cors());
 
-app.use('/uploads', express.static(path.resolve('uploads')));
 
 app.get('/', (req, res) => {
     res.send('hello Vasya!');
@@ -108,7 +82,7 @@ app.patch('/users/avatar', checkAuth, uploadAvatar.single('image'), UserControll
 // Loading img posts
 app.post('/upload', checkAuth, uploadPost.single('image'), (req, res) => {
     res.json({
-        url: `/uploads/posts/${req.file.filename}`
+        url: req.file.path
     });
 });
 app.patch('/posts/:id', checkAuth, postCreateValidation, PostControllers.update);
@@ -130,9 +104,8 @@ mongoose.connect(process.env.MONGODB_URI)
     })
     .catch((err) => console.log('DB error', err));
 
-app.listen(4444, (err) => {
-    if (err) {
-        return console.log(err);
-    }
-    console.log('Server OK');
-})
+const PORT = process.env.PORT || 4444;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server OK on port ${PORT}`);
+});

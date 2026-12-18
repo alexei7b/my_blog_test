@@ -47,10 +47,7 @@ export const Profile = () => {
 
             <Avatar
                 src={
-                    preview ||
-                    (userData?.avatarUrl
-                        ? `http://localhost:4444${userData.avatarUrl}`
-                        : undefined)
+                    preview || userData?.avatarUrl || undefined
                 }
                 sx={{ width: 100, height: 100, marginBottom: 2 }}
             />

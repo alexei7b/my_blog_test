@@ -33,9 +33,8 @@ export const CommentsBlock = ({ items = [], children, isLoading = true }) => {
                 <ListItemAvatar>
                   <Avatar
                     alt={obj.user?.fullName || "User"}
-                    src={obj.user?.avatarUrl
-                      ? `http://localhost:4444${obj.user.avatarUrl}`
-                      : undefined
+                    src={obj.user?.avatarUrl || undefined
+
                     } />
                 </ListItemAvatar>
                 <ListItemText

@@ -94,7 +94,7 @@ export const getOne = async (req, res) => {
             $inc: { viewsCount: 1 }
         }, {
             returnDocument: 'after'
-        }).populate('user', 'fullName');
+        }).populate('user', 'fullName avatarUrl');
 
         const commentsCount = await CommentModel.countDocuments({
             post: postId

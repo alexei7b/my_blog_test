@@ -33,9 +33,7 @@ export const Header = () => {
               <Avatar
                 title={userData?.fullName || ''}
                 classes={{ root: styles.avatar }}
-                src={userData?.avatarUrl ? `http://localhost:4444${userData.avatarUrl}`
-                  : undefined
-                }
+                src={userData?.avatarUrl || undefined}
               />
             </Link>
             <div>{userData?.fullName}</div>
