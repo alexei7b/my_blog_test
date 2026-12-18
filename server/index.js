@@ -60,7 +60,11 @@ app.use(cors());
 
 
 app.get('/', (req, res) => {
-    res.send('hello Vasya!');
+    res.json({
+        message: 'My Blog API is running',
+        status: 'OK'
+    })
+
 })
 
 app.get('/tags', PostControllers.getLastTags);
