@@ -1,6 +1,6 @@
 import React from "react";
 
-import { useSelector } from "react-redux";
+
 import { SideBlock } from "./SideBlock";
 import ListItem from "@mui/material/ListItem";
 import ListItemAvatar from "@mui/material/ListItemAvatar";
@@ -11,7 +11,7 @@ import List from "@mui/material/List";
 import Skeleton from "@mui/material/Skeleton";
 
 export const CommentsBlock = ({ items = [], children, isLoading = true }) => {
-  const userData = useSelector(state => state.auth.data);
+
   return (
     <SideBlock title="Comments">
 
