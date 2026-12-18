@@ -13,10 +13,10 @@ import styles from "./Login.module.scss";
 export const Login = () => {
   const isAuth = useSelector(selectIsAuth);
   const dispatch = useDispatch();
-  const { register, handleSubmit, setError, formState: { errors, isValid } } = useForm({
+  const { register, handleSubmit, formState: { errors } } = useForm({
     defaultValues: {
-      email: 'test1@test.ru',
-      password: '12345'
+      email: '',
+      password: ''
     }
   })
 
@@ -27,12 +27,11 @@ export const Login = () => {
       return alert("can't enter")
     }
     if ('token' in data.payload) {
-      console.log(data)
       window.localStorage.setItem('token', data.payload.token)
     }
 
   }
-  console.log('isAuth', isAuth)
+
 
   if (isAuth) {
     return <Navigate to="/" />
@@ -47,14 +46,28 @@ export const Login = () => {
         <TextField
           className={styles.field}
           label="E-Mail"
-          error
-          helperText="Invalid email address"
-          {...register('email', { required: 'Enter email' })}
+          error={!!errors.email}
+          helperText={errors.email?.message}
+          {...register('email', {
+            required: 'Enter email',
+            pattern: {
+              value: /^\S+@\S+\.\S+$/,
+              message: 'Invalid email address'
+            }
+          })}
           fullWidth
         />
-        <TextField className={styles.field} label="Password"
-          {...register('password', { required: 'Enter password' })}
-          fullWidth />
+        <TextField
+          className={styles.field}
+          label="Password"
+          type="password"
+          error={!!errors.password}
+          helperText={errors.password?.message}
+          {...register('password', {
+            required: 'Enter password'
+          })}
+          fullWidth
+        />
         <Button type="submit" size="large" variant="contained" fullWidth>
           Sign In
         </Button>

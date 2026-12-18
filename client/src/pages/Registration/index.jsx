@@ -9,8 +9,8 @@ import axios from '../../axios';
 import { useNavigate } from 'react-router-dom';
 
 import styles from './Login.module.scss';
-import { useDispatch, useSelector } from 'react-redux';
-import { selectIsAuth, fetchRegister, fetchAuthMe } from '../../redux/slices/auth';
+import { useDispatch } from 'react-redux';
+import { fetchRegister, fetchAuthMe } from '../../redux/slices/auth';
 import { useForm } from 'react-hook-form';
 
 
@@ -30,6 +30,14 @@ export const Registration = () => {
       password: ''
     }
   })
+
+  useEffect(() => {
+    return () => {
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
 
   const onSubmit = async (values) => {
 

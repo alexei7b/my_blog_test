@@ -6,9 +6,9 @@ import Button from '@mui/material/Button';
 import { selectIsAuth } from '../../redux/slices/auth';
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+
 import axios from '../../axios';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { NavLink, Navigate, useNavigate, useParams } from 'react-router-dom';
 
 import 'easymde/dist/easymde.min.css';
 import styles from './AddPost.module.scss';
@@ -18,7 +18,7 @@ import { useRef } from 'react';
 export const AddPost = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(Boolean(id));
   const isAuth = useSelector(selectIsAuth);
   const [text, setText] = useState('');
   const [title, setTitle] = useState('');
@@ -62,7 +62,7 @@ export const AddPost = () => {
       const fields = {
         title,
         imageUrl,
-        tags: tags.split(' '),
+        tags: tags.split(' ').filter(Boolean),
         text
       }
       const { data } = isEditing
@@ -110,7 +110,7 @@ export const AddPost = () => {
 
 
   if (!isAuth) {
-    return <NavLink to="/" />
+    return <Navigate to="/" replace />
   }
 
   return (
@@ -126,7 +126,11 @@ export const AddPost = () => {
           <Button variant="contained" color="error" onClick={onClickRemoveImage}>
             Remove
           </Button>
-          <img className={styles.image} src={`http://localhost:4444${imageUrl}`} alt="Uploaded" />
+          <img className={styles.image}
+            src={imageUrl.startsWith('http')
+              ? imageUrl
+              : `${process.env.REACT_APP_API_URL || 'http://locolhost:4444'}${imageUrl}`}
+            alt="Uploaded" />
         </>
       )}
 
@@ -149,9 +153,9 @@ export const AddPost = () => {
         <Button onClick={onSubmit} size="large" variant="contained">
           {isEditing ? 'Save' : 'Create'}
         </Button>
-        <a href="/">
-          <Button size="large">Cancel</Button>
-        </a>
+
+        <Button component={NavLink} to="/" size="large">Cancel</Button>
+
       </div>
     </Paper>
   );

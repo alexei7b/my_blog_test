@@ -5,7 +5,6 @@ import { useSelector, useDispatch } from 'react-redux';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
-import axios from '../../axios';
 import { fetchUpdateAvatar } from '../../redux/slices/auth';
 
 export const Profile = () => {
