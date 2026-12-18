@@ -18,7 +18,7 @@ import { useRef } from 'react';
 export const AddPost = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [isLoading, setLoading] = useState(Boolean(id));
+  const [, setLoading] = useState(Boolean(id));
   const isAuth = useSelector(selectIsAuth);
   const [text, setText] = useState('');
   const [title, setTitle] = useState('');
